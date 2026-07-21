@@ -1,0 +1,553 @@
+<title>Mundial Partners — Agentic AI Operating Plan</title>
+<style>
+:root{
+  --ground:#F7F5EF; --ink:#17201B; --muted:#5B6660; --line:#DCD7CA;
+  --pitch:#1E6B45; --pitch-soft:#E4EEE7; --brass:#9A7B33; --brass-soft:#F2EAD8;
+  --card:#FFFFFF; --warn:#A4432E; --warn-soft:#F6E5DF;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --ground:#101512; --ink:#E8E4D9; --muted:#9AA69E; --line:#2A342E;
+    --pitch:#57B183; --pitch-soft:#18271F; --brass:#C9A45C; --brass-soft:#262114;
+    --card:#161D18; --warn:#D97B62; --warn-soft:#2A1B15; }
+}
+:root[data-theme="dark"]{ --ground:#101512; --ink:#E8E4D9; --muted:#9AA69E; --line:#2A342E;
+  --pitch:#57B183; --pitch-soft:#18271F; --brass:#C9A45C; --brass-soft:#262114;
+  --card:#161D18; --warn:#D97B62; --warn-soft:#2A1B15; }
+:root[data-theme="light"]{ --ground:#F7F5EF; --ink:#17201B; --muted:#5B6660; --line:#DCD7CA;
+  --pitch:#1E6B45; --pitch-soft:#E4EEE7; --brass:#9A7B33; --brass-soft:#F2EAD8;
+  --card:#FFFFFF; --warn:#A4432E; --warn-soft:#F6E5DF; }
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);margin:0;
+  font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  font-size:17px;line-height:1.62;}
+.wrap{max-width:760px;margin:0 auto;padding:48px 22px 96px;}
+h1,h2,h3,h4,.k{font-family:'Avenir Next','Segoe UI','Helvetica Neue',Arial,sans-serif;}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.06;letter-spacing:-.015em;font-weight:700;margin:.4em 0 .3em;text-wrap:balance;}
+h2{font-size:24px;line-height:1.15;font-weight:700;letter-spacing:-.01em;margin:0 0 .55em;text-wrap:balance;}
+h3{font-size:18px;font-weight:600;margin:1.6em 0 .5em;}
+h4{font-size:15.5px;font-weight:600;margin:1.4em 0 .4em;}
+p{margin:.85em 0;}
+.eyebrow{font-family:'Avenir Next','Segoe UI',Arial,sans-serif;font-size:12px;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--pitch);}
+.meta{color:var(--muted);font-size:14.5px;}
+section.s{border-top:1px solid var(--line);padding-top:34px;margin-top:44px;}
+.snum{font-family:'Avenir Next','Segoe UI',Arial,sans-serif;font-size:12px;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--brass);display:block;margin-bottom:8px;}
+.statrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:26px 0 8px;}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;}
+.stat .n{font-family:'Avenir Next','Segoe UI',Arial,sans-serif;font-size:22px;font-weight:700;
+  font-variant-numeric:tabular-nums;letter-spacing:-.01em;}
+.stat .l{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.35;}
+.callout{background:var(--pitch-soft);border-left:3px solid var(--pitch);border-radius:0 6px 6px 0;
+  padding:14px 18px;margin:20px 0;}
+.callout.gold{background:var(--brass-soft);border-left-color:var(--brass);}
+.callout.red{background:var(--warn-soft);border-left-color:var(--warn);}
+.callout p{margin:.4em 0;}
+.twrap{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:6px;background:var(--card);}
+table{border-collapse:collapse;width:100%;font-family:'Avenir Next','Segoe UI',Arial,sans-serif;
+  font-size:13.5px;line-height:1.45;min-width:560px;}
+th{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;text-align:left;color:var(--muted);
+  border-bottom:1px solid var(--line);padding:10px 12px;font-weight:600;white-space:nowrap;}
+td{border-bottom:1px solid var(--line);padding:9px 12px;vertical-align:top;}
+tr:last-child td{border-bottom:none;}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.pill{display:inline-block;font-family:'Avenir Next','Segoe UI',Arial,sans-serif;font-size:11px;font-weight:600;
+  letter-spacing:.05em;padding:2px 9px;border-radius:99px;border:1px solid var(--line);white-space:nowrap;}
+.pill.g{color:var(--pitch);border-color:var(--pitch);}
+.pill.b{color:var(--brass);border-color:var(--brass);}
+.pill.r{color:var(--warn);border-color:var(--warn);}
+ul,ol{padding-left:1.35em;margin:.7em 0;}
+li{margin:.35em 0;}
+li::marker{color:var(--brass);}
+.agent{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin:16px 0;}
+.agent h4{margin:0 0 2px;font-size:16px;}
+.agent .role{font-size:13px;color:var(--muted);margin:0 0 10px;font-family:'Avenir Next','Segoe UI',Arial,sans-serif;}
+.agent dl{display:grid;grid-template-columns:118px 1fr;gap:4px 14px;margin:0;font-size:14px;}
+.agent dt{font-family:'Avenir Next','Segoe UI',Arial,sans-serif;font-size:11px;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:2px;}
+.agent dd{margin:0;}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px 22px;margin:28px 0;
+  font-family:'Avenir Next','Segoe UI',Arial,sans-serif;font-size:14px;columns:2;column-gap:28px;}
+.toc a{color:var(--ink);text-decoration:none;display:block;padding:3px 0;border-bottom:none;}
+.toc a:hover{color:var(--pitch);}
+.toc .tn{color:var(--brass);font-variant-numeric:tabular-nums;margin-right:8px;font-weight:600;}
+a{color:var(--pitch);}
+.foot{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;font-size:13.5px;color:var(--muted);}
+@media (max-width:560px){ .toc{columns:1} .agent dl{grid-template-columns:1fr} .agent dt{padding-top:8px} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+</style>
+
+<div class="wrap">
+
+<span class="eyebrow">Mundial Partners · Internal · Confidential</span>
+<h1>The Post–World Cup Operating Plan</h1>
+<p class="meta">An agentic AI operating system and path to $3–5M annual free cash flow with fewer than 10 people.<br>Prepared for David Bettenhausen &amp; Chris Savino · July 21, 2026 — two days after the Final at MetLife.</p>
+
+<div class="toc">
+<a href="#s1"><span class="tn">01</span>Executive summary</a>
+<a href="#s2"><span class="tn">02</span>Source review</a>
+<a href="#s3"><span class="tn">03</span>Current-state diagnosis</a>
+<a href="#s4"><span class="tn">04</span>Market opportunity</a>
+<a href="#s5"><span class="tn">05</span>Path to $3–5M FCF</a>
+<a href="#s6"><span class="tn">06</span>Agentic AI operating system</a>
+<a href="#s7"><span class="tn">07</span>Offer &amp; product strategy</a>
+<a href="#s8"><span class="tn">08</span>Sales system</a>
+<a href="#s9"><span class="tn">09</span>Financial operations</a>
+<a href="#s10"><span class="tn">10</span>Team &amp; operating rhythm</a>
+<a href="#s11"><span class="tn">11</span>Knowledge management</a>
+<a href="#s12"><span class="tn">12</span>7/30/60/90-day roadmap</a>
+<a href="#s13"><span class="tn">13</span>6- and 12-month roadmap</a>
+<a href="#s14"><span class="tn">14</span>Risks &amp; mitigations</a>
+<a href="#s15"><span class="tn">15</span>Immediate next actions</a>
+</div>
+
+<section class="s" id="s1">
+<span class="snum">Section 01</span>
+<h2>Executive summary</h2>
+
+<p><strong>What Mundial is actually in the business of:</strong> not experiential marketing. Mundial builds <em>owned cultural IP platforms</em> — Fashion Meets Football®, Flavors of the Game®, The Blue Table Series, The Paddock Series, the Here We Go Report — and rents access to them. The services work (Equinox carts, activation production) is how the company has funded that build. The confusion between the two is why the company books impressive gross revenue and keeps almost none of it.</p>
+
+<div class="statrow">
+  <div class="stat"><div class="n">~$680K</div><div class="l">2026 revenue signed to date (Jan–Apr booked $213.5K + CAVA $250K + Man City ~$94K + Equinox ~$87.5K + Profound $33K)</div></div>
+  <div class="stat"><div class="n">1.7%</div><div class="l">FY27 gross margin in your own investor model — the core disease</div></div>
+  <div class="stat"><div class="n">$6,735</div><div class="l">Projected take-home on the $33K Eve of the Final sponsorship vs. your $15K guardrail</div></div>
+  <div class="stat"><div class="n">421%</div><div class="l">YoY growth Jan–Apr (vs. $41K in 2025) — the demand signal is real</div></div>
+</div>
+
+<p><strong>The diagnosis in three sentences.</strong> Demand for what Mundial makes is proven — Man City re-upped three times, Equinox scaled one cart into a 15-pop-up national program, CAVA wrote $250K, adidas/Juventus/BOSS have attached to FMF. But the company sells its IP at production-cost-plus prices, absorbs vendor risk on its own credit cards, and runs everything through two founders who are simultaneously the sales force, the AP department, and the event crew. The result: a genuinely differentiated asset base sitting on top of a break-even, cash-fragile services shop.</p>
+
+<p><strong>What the company should become:</strong> a <em>platform sponsorship and media company</em> with a small services arm — under 10 people, where AI agents run pipeline, proposals, finance hygiene, event checklists, and post-event proof, and the humans do the three things machines can't: relationships, taste, and being in the room.</p>
+
+<p><strong>The window right now.</strong> The World Cup ended two days ago. You just executed the most credible three weeks in company history: The Winner's Table at HERO Rockefeller (and a second edition at Drexelbrook), and FMF: Eve of the Final in Tribeca the night before the Final. For roughly 90 days, every sponsor deck you send is validated by the biggest sports moment ever staged in North America — <a href="https://www.forbes.com/sites/pamdanziger/2026/06/05/why-brands-are-investing-billions-in-the-2026-fifa-world-cup/">$10.5B of brand spend</a> just proved the category. That halo decays fast. The single most important commercial motion of H2 2026 is converting July's proof into annual 2027 platform contracts before Thanksgiving.</p>
+
+<div class="callout gold">
+<p><strong>The honest math on $3–5M FCF:</strong> your own model, at 100% achievement, produces ~$574K EBITDA in FY28. $3–5M of free cash flow is a 2028–2029 outcome, and it requires three structural changes, not more hustle: (1) price IP access, not production hours — every owned event carries a minimum 1.5× sponsor-revenue-to-cost ratio before it's greenlit; (2) shift the mix toward retainers, media commissions, and licensing until 60%+ of gross profit is recurring or near-pure-margin; (3) hold headcount at ~9 while agents absorb the coordination layer. Section 5 shows the full bridge.</p>
+</div>
+</section>
+
+<section class="s" id="s2">
+<span class="snum">Section 02</span>
+<h2>Source review summary</h2>
+
+<p>This plan is built from primary documents in the Mundial Partners drive and inbox, plus public market research. Facts are cited to the documents below; everything labeled <em>assumption</em> is mine.</p>
+
+<div class="twrap"><table>
+<tr><th>Source</th><th>What it established</th></tr>
+<tr><td><strong>Mundial_Revenue_Schedule_2026</strong> (the output of your "Creating 2026 revenue schedule from invoices" work)</td><td>Jan–Apr 2026 booked $213.5K across 10 invoices: Equinox $133K (62.3%), City Football Group $60.5K (28.3%), NLX $20K (9.4%). Cash collected $260.5K incl. 2025 carryover. Bank rec against Novo ****3327. 2025 same-period comp: $40,980.</td></tr>
+<tr><td><strong>Mundial_Financial_Model</strong> (Apr 2026, investor pre-read)</td><td>24-month model May '26–Apr '28. FY27 plan: $1.746M revenue (MP $409K / MM $1.337M), 1.7% GM, –$562K EBITDA. FY28: $4.87M revenue, 31.8% GM, $574K EBITDA. $500K SAFE at $5M cap via Mundial Media Holdings; Vicram 3% grant. Sensitivity: at 50% of plan, runway is 4.1 months. Named comp: founders $10K/mo each (40/60 MP/MM split), Sydney $6.7K, Stabler $7K, Tyler $5K, Tommy $7K, Ashley $3K.</td></tr>
+<tr><td><strong>CAVA MSA + Order Form #1</strong> (signed June 8)</td><td>$250K total project fee for The Winner's Table. Budget buckets: $110K talent, $90K production, $50K promotion — the buckets sum to the full fee; Mundial's margin is inside the buckets. First $125K disbursement on CAVA net-5 terms.</td></tr>
+<tr><td><strong>Man City / CFG MSA + Order Forms 1–3</strong></td><td>OF#3 (June 1): 4 experiential activations at $22K (NYC/Dallas/Miami), $25K (Chicago/Atlanta), $30K (LA); invoiced Sep '26–Mar '27; travel reimbursed outside the ~$90K delivery fee. Blue Table Series Vols 1–3 delivered Nov '25–Mar '26.</td></tr>
+<tr><td><strong>Equinox Order Forms 4–7</strong></td><td>Café Equinox: 14–15 activations across 8 cities since Oct '25. OF#7: $52.5K (cart $17.5K + Nashville club launch $35K). Internal P&amp;L shows Mundial fee of $1–4K per activation day plus $2–4K coordination — thin, labor-heavy work.</td></tr>
+<tr><td><strong>Profound Order Form + FMF budget tracker &amp; SOW</strong></td><td>Eve of the Final activation sponsorship: £25K = $33,012.50 (paid Jul 16). Fully-loaded event cost ~$26.3K → ~$6.7K take-home vs. your stated $15K guardrail. Tracker states the fix explicitly: a Presenting-tier sponsor (~$60K) "is how we make the margin back." Contractual post-event obligations: 50 edited photos, ICP intros, attendee data.</td></tr>
+<tr><td><strong>Here We Go agreements</strong> (May 17–28 redlines)</td><td>Partnership with Fabrizio Romano (134M followers) / WeGoFar s.r.l.: Mundial paid €10K, recoups from newsletter sponsorship revenue, then revenue share (~30% on originated deals per HereWeGo_Revenue_Model). <strong>Renewal gate: €25K in executed sponsorship by Sep 1, 2026</strong> or the newsletter goes to a good-faith wind-down conversation. Broader agreement covers website, merch, and a brand-partnerships engine.</td></tr>
+<tr><td><strong>Universe Overview decks</strong> (Monday.com, Guinness, Eagles, Glance) + Paddock Series deck</td><td>Positioning ("not a traditional agency… we build worlds"), case studies, and active prospect list: Monday.com, Guinness, Philadelphia Eagles, Glance, Cadillac F1 (met June 30), plus FMF sponsor decks to Topicals, Modal, Hypebeast, Travis Matthew.</td></tr>
+<tr><td><strong>WINNERS_TABLE_MASTER_CHECKLIST</strong></td><td>78 open items, 62 high-priority, two overdue at snapshot — with David/Chris named owner on the majority. The clearest single artifact of the founder-bottleneck problem.</td></tr>
+<tr><td><strong>Talent agreements</strong></td><td>Quinn &amp; Cavan Sullivan (via Mundial Media Holdings), Jonny Marsh (chef, via Alta Loma), influencer agreements (Christina Young; BOSS-era Kylie Dickson, Greg Grippo), Haynes Lynch culinary production consult.</td></tr>
+<tr><td><strong>Gmail, May–July 2026</strong></td><td>Live AR/AP picture: CAVA invoice #0283 sent Jul 10, unpaid, chased this morning. Profound paid 10 days late. Ramp statement payment of $6,371 returned Jul 7. David personally paying event vendors (HERO/Matte $48.7K, South Jersey rentals $10.5K on Amex, Drexelbrook, Marathon Embroidery, Too Gallus, LGDS, HG Media $5.5K, S&amp;S Security). Sydney blocked from paying vendors for lack of Ramp access. Payroll via Rippling out of Fashion Meets Football Inc.'s Rho account.</td></tr>
+</table></div>
+
+<h3>Gaps and contradictions the plan flags</h3>
+<ul>
+<li><strong>Impression claims disagree across decks.</strong> Blue Table Series is "5M+ media impressions / 225+ organic posts / 11.5M reach" in the Universe decks and "20M+ / 500+ / 15M+" in the Paddock deck. Pick one audited number set before the next sponsor deck goes out — sophisticated sponsors check.</li>
+<li><strong>No P&amp;L by project exists.</strong> The revenue schedule has an empty "Profit" column. Nobody currently knows what The Winner's Table actually netted. Section 9 fixes this.</li>
+<li><strong>Plan-vs-actual gap.</strong> The investor model wants $1.746M in FY27 (May '26–Apr '27); roughly $460K of FY27-window revenue is visibly signed so far. Your own sensitivity table says 50% achievement = 4.1 months of runway. This is the number to manage against, weekly.</li>
+<li><strong>No CRM found.</strong> Pipeline lives in decks, inboxes, and heads. Apollo is connected but used as a list tool, not a system of record.</li>
+<li><strong>Not read:</strong> file-level financial detail in Mundial_Financial_Model beyond its summary tabs, the disputed Invoice 314278 thread (WSH Law), the emcee scenario models, and 2025 full-year totals. None should change the strategic picture; the 314278 dispute and 2025 totals should be added to the finance pack.</li>
+</ul>
+</section>
+
+<section class="s" id="s3">
+<span class="snum">Section 03</span>
+<h2>Current-state diagnosis</h2>
+
+<h3>What's working</h3>
+<ul>
+<li><strong>Repeat buying from serious counterparties.</strong> Equinox: 7 order forms and a national rollout they call one of their highest-ROI initiatives. City Football Group: three order forms and a fourth series in motion. CAVA: a cold-to-$250K close inside a quarter. This is product-market fit for the <em>platform</em> concept.</li>
+<li><strong>Real owned IP, registered.</strong> FMF® and FOTG® are trademarked, have named formats, playbooks, past partners (adidas, Juventus, Classic Football Shirts, BOSS), and now World Cup–week proof. The Here We Go partnership attaches the most-followed football journalist on earth to your media arm.</li>
+<li><strong>Relationship capital that money can't buy quickly:</strong> Man City partnerships team, HERO/Rockefeller (via Max), Emcee Studios co-production, Drexelbrook (family venue advantage — near-free Philly capacity), Fabrizio/Sorrentini, the Sullivan brothers, Cadillac F1's partnerships group, and the CAVA CMO office.</li>
+<li><strong>You already behave like an AI-native company in flashes</strong> — the AI GC review of the CAVA MSA, the AI-built revenue schedule, Gemini meeting notes, the HWG revenue-scenario prompt. What's missing is turning flashes into standing systems.</li>
+</ul>
+
+<h3>What's broken</h3>
+<ol>
+<li><strong>Margin architecture.</strong> The CAVA order form allocates 100% of the $250K fee to delivery buckets; Mundial's compensation is implicit. Eve of the Final netted ~$6.7K against a $15K target because one £25K sponsor carried a $26K build. Café Equinox days carry $1–4K Mundial fees. You are an IP owner pricing like a production vendor.</li>
+<li><strong>Working capital runs through the founders.</strong> Client terms are net-15/30 (and slip — CAVA #0283 outstanding 11 days; Profound 10 days late) while vendors get paid same-week, sometimes on personal cards, before client cash lands. A returned Ramp payment in July is the system telling you it's out of slack.</li>
+<li><strong>Founder-as-everything.</strong> The 78-item Winner's Table checklist names David or Chris on most rows — seating capacity, floor plans, contracts, influencer stack-ranking, AP. Every hour of that is an hour not spent selling $60K presenting sponsorships.</li>
+<li><strong>Serial client concentration.</strong> 2025: Man City-heavy. Q1 '26: Equinox 62%. Q2–Q3 '26: CAVA. Each quarter one client is majority of revenue — survivable only until one wobbles.</li>
+<li><strong>Two entities, tangled cash.</strong> Mundial Partners LLC (services; Novo/Ramp) and Fashion Meets Football Inc. d/b/a Mundial Media Holdings (media/IP; Rho, Rippling payroll, the SAFE). Founders split 40/60 across them. Without clean intercompany accounting, the SAFE diligence and your own margin picture both blur.</li>
+<li><strong>The media arm is pre-revenue with a clock on it.</strong> MM carries most of the FY27 plan ($1.337M) and most of the burn, and its flagship (HWG Report) has a €25K sponsorship gate on September 1 — six weeks out.</li>
+</ol>
+
+<h3>Answers to the fourteen questions</h3>
+<div class="twrap"><table>
+<tr><th style="width:38%">Question</th><th>Short answer</th></tr>
+<tr><td>1. What business is Mundial really in?</td><td>Owned cultural-IP platforms at the intersection of sport, food, fashion, and culture — monetized through sponsorship, club retainers, and media rights. Services are a funding mechanism, not the identity.</td></tr>
+<tr><td>2. Highest-potential revenue lines</td><td>(a) Multi-sponsor owned events (FMF, FOTG live, Paddock); (b) club/rights-holder platform retainers (Blue Table model); (c) media sponsorship commissions (HWG Report, In The Kitchen With); (d) format licensing.</td></tr>
+<tr><td>3. Stop doing</td><td>Sub-$25K single-sponsor events; cart activations at $1–4K/day fees without a retainer wrapper; unpriced IP giveaways inside client order forms; founder AP/AR; bespoke decks from scratch.</td></tr>
+<tr><td>4. Productize</td><td>The activation playbooks (they're already written into the CAVA order form as licensable IP), sponsor tier packages, the club-series-in-a-box, the newsletter engine, post-event reporting.</td></tr>
+<tr><td>5. Automate</td><td>Pipeline research and briefs, first-draft proposals/decks/order forms, AR chasing, AP queueing, checklist generation and chasing, recap/case-study assembly, newsletter drafting, CRM hygiene, meeting prep/follow-up.</td></tr>
+<tr><td>6. Keep human-led</td><td>Anchor relationships, pricing and negotiation, creative taste and run-of-show judgment, talent relationships, on-site hosting, final QA of anything client-facing.</td></tr>
+<tr><td>7. Roles to scale under 10</td><td>2 founders, 1 ops/production manager (Sydney, empowered), 1 sponsorship seller (Tyler → dedicated), 1 partnerships/media lead (Stabler), 1 media ops (Tommy), 1 project contractor (Ashley), + fractional controller and stable freelance production bench. Hire #9: senior sponsorship seller on commission when pipeline outgrows Tyler+David.</td></tr>
+<tr><td>8. Systems to run the company</td><td>One CRM (Attio or HubSpot, Apollo-fed), one ops board (monday.com — you're both a prospect and a fit), QuickBooks + Ramp with roles, one Drive taxonomy, and the agent layer in Section 6 on top.</td></tr>
+<tr><td>9. What agentic AI takes over now</td><td>Everything in row 5, run as named agents with human approval gates (Section 6). Realistic absorption: 60–100 founder-hours/month within 90 days.</td></tr>
+<tr><td>10. AI augments but doesn't own</td><td>Contract negotiation (drafts yes, positions no), pricing, sponsor conversations, creative direction, crisis moments (e.g., the Evertune/Profound exclusivity flag), anything with talent's name on it.</td></tr>
+<tr><td>11. Build internally vs. outsource</td><td>Build: agent workflows, playbooks, sponsor inventory, data hygiene — your moat. Outsource: bookkeeping/controller (fractional), legal beyond first-pass (WSH), heavy design (Too Gallus), venue staffing, video editing overflow.</td></tr>
+<tr><td>12. Highest-leverage founder time</td><td>David: sponsor/anchor sales and the Fabrizio/club relationships — target 60% of hours on revenue conversations. Chris: experience quality, production economics, and vendor leverage. Neither: invoices, checklists, or first drafts.</td></tr>
+<tr><td>13. What must be true for $3–5M FCF</td><td>$7–9M revenue at 55%+ blended gross margin with ≤$1.6M opex; ≥60% of gross profit from recurring/commission lines; no client >20% of revenue; founders out of delivery. Full bridge in Section 5.</td></tr>
+<tr><td>14. Fastest paths there</td><td>(1) Convert WC proof into 2027 annual platform deals in the next 90 days; (2) hit the HWG Sep 1 gate and scale the newsletter engine; (3) sell Blue-Table-style retainers to 3–5 more rights holders off the Man City case; (4) enforce the 1.5× sponsor-to-cost rule on every owned event.</td></tr>
+</table></div>
+</section>
+
+<section class="s" id="s4">
+<span class="snum">Section 04</span>
+<h2>Market opportunity analysis</h2>
+
+<p><strong>The macro tailwind is real and quantified.</strong> The 2026 World Cup drew roughly <a href="https://www.forbes.com/sites/pamdanziger/2026/06/05/why-brands-are-investing-billions-in-the-2026-fifa-world-cup/">$10.5B in global brand spend</a>, with <a href="https://www.goal.com/en/lists/industry-report-reveals-usd4-5-billion-sports-sponsorship-economy-for-2026-world-cup-host-cities-in-the-u-s-and-canada/blt412a2f99ee2cf077">a $4.5B sponsorship economy across the 13 host cities</a> — New York/New Jersey alone added $124M in new sponsorships in the final year. US brands supplied <a href="https://www.tvtechnology.com/business/ampere-us-to-power-record-fifa-mens-world-cup-broadcast-commercial-revenues-beyond-usd6b">52% of sponsorship revenue, up from 36% in 2022</a>. The strategic meaning for Mundial is not "the World Cup was big" — it's that hundreds of US brand teams just built soccer budgets, hired soccer-fluent agencies, and now face a four-year gap they need to fill with club partnerships, cultural programming, and the 2027 Women's World Cup → LA 2028 runway. Mundial sells exactly that bridge.</p>
+
+<h3>Where Mundial's categories are heading</h3>
+<ul>
+<li><strong>Experiential:</strong> post-COVID reallocation toward IRL brand experiences continues; the scarce asset isn't event production (commoditized) but <em>curated rooms</em> — density of athletes, creators, and executives per square foot. That's precisely what FMF and Blue Table manufacture, and why Profound (an AI software company) bought a football party: the attendee list <em>was</em> the product.</li>
+<li><strong>Clubs need US cultural distribution.</strong> Premier League and European clubs treat the US as their growth market but have thin local activation muscle. Man City buying three series from a 19-month-old firm is the proof. There are 20+ addressable clubs (EPL, Serie A, La Liga, Liga MX, plus MLS and NWSL sides raising ambition) and adjacent properties (F1 teams — Cadillac already at the table; NFL teams courting global audiences — the Eagles deck already exists).</li>
+<li><strong>Creator-led media beats institutional sports media on cost and trust.</strong> Fabrizio's 134M followers are bigger than most broadcasters. Newsletter economics support the model: <a href="https://newsletrix.com/blog/newsletter-sponsorship-rates-by-niche">creator/lifestyle newsletters clear $25–55 CPM</a>, with premium engaged niches far higher, and <a href="https://sponsorgap.com/blog/newsletter-sponsorship-rates-2026">2026 pricing rewarding engagement metrics over raw list size</a>. Even a 300K-subscriber HWG Report at conservative sports-fan CPMs supports €500K–1M annual sponsorship inventory; Mundial's ~30% share of originated deals is nearly pure margin.</li>
+<li><strong>AI-enabled small agencies are re-rating the labor model.</strong> The traditional agency stack (account coordinators, research analysts, deck teams) is exactly what agents replace. A 9-person firm running the Section 6 system carries the throughput of a 25–30 person shop — that delta is the entire profitability thesis of this plan.</li>
+</ul>
+
+<div class="callout">
+<p><strong>Competitive position:</strong> big sports agencies (CAA, Wasserman, Octagon) can't do small, fast, taste-led, and owned-IP; event producers (Matte Projects et al.) don't own audiences or formats; creator managers don't produce. Mundial's defensible lane is the overlap: <em>owned formats + curated communities + production competence + club-grade trust</em>. The risk isn't competition — it's failing to price the lane properly.</p>
+</div>
+</section>
+
+<section class="s" id="s5">
+<span class="snum">Section 05</span>
+<h2>Path to $3–5M free cash flow</h2>
+
+<p>Everything below is calendar-year, consolidated across both entities. 2026 figures are anchored to signed contracts; 2027–2028 are targets with stated assumptions. Your investor model's FY28 best case ($574K EBITDA) is the honest baseline this plan must beat structurally, not just numerically.</p>
+
+<h3>The bridge</h3>
+<div class="twrap"><table>
+<tr><th></th><th class="num">2026E</th><th class="num">2027 target</th><th class="num">2028 target</th></tr>
+<tr><td><strong>Owned-platform sponsorship</strong> (FMF, FOTG live, Winner's Table franchise, Paddock) — events × avg sponsor stack</td><td class="num">~$320K<br><span class="meta">4 events, thin stacks</span></td><td class="num">$1.5M<br><span class="meta">8 events × ~$190K avg</span></td><td class="num">$3.0M<br><span class="meta">12–14 events × ~$220K</span></td></tr>
+<tr><td><strong>Club / rights-holder platform retainers</strong> (Blue Table model: build + run an owned series)</td><td class="num">~$150K<br><span class="meta">CFG OF#3 + Q4 start</span></td><td class="num">$900K<br><span class="meta">3 clubs × ~$25K/mo</span></td><td class="num">$1.5M<br><span class="meta">5 properties</span></td></tr>
+<tr><td><strong>Brand campaign product</strong> (Café Equinox playbook, priced properly)</td><td class="num">~$180K</td><td class="num">$600K<br><span class="meta">5 campaigns × $120K</span></td><td class="num">$1.0M<br><span class="meta">8 × $125K</span></td></tr>
+<tr><td><strong>Media &amp; talent commissions</strong> (HWG Report, In The Kitchen With, talent roster — ~28% of gross sponsorship sold)</td><td class="num">~$50K</td><td class="num">$420K<br><span class="meta">$1.5M gross sold</span></td><td class="num">$1.3M<br><span class="meta">$4.5M gross sold</span></td></tr>
+<tr><td><strong>Licensing / format fees</strong> (FOTG international, white-label)</td><td class="num">—</td><td class="num">$80K</td><td class="num">$400K</td></tr>
+<tr><td><strong>Total revenue</strong></td><td class="num"><strong>~$0.9–1.1M</strong></td><td class="num"><strong>$3.5M</strong></td><td class="num"><strong>$7.2M</strong></td></tr>
+<tr><td>Blended gross margin</td><td class="num">~25–30%</td><td class="num">50%</td><td class="num">57%</td></tr>
+<tr><td>Gross profit</td><td class="num">~$275K</td><td class="num">$1.75M</td><td class="num">$4.1M</td></tr>
+<tr><td>Operating expenses (people + tools + G&amp;A)</td><td class="num">~$700K</td><td class="num">$1.05M</td><td class="num">$1.5M</td></tr>
+<tr><td><strong>EBITDA ≈ FCF</strong> (asset-light, minimal capex; add tax at scale)</td><td class="num"><strong>≈ –$425K</strong><br><span class="meta">covered by SAFE</span></td><td class="num"><strong>$700K</strong></td><td class="num"><strong>$2.6M</strong></td></tr>
+</table></div>
+
+<p><strong>Reading the bridge honestly:</strong> the base case lands at ~$2.6M EBITDA in 2028 — brushing the bottom of your range. Getting decisively into $3–5M requires one of the upside unlocks: (a) a single anchor property deal at $1M+/yr (a league, a global brand taking FOTG or Paddock as presenting partner across a season — the Paddock deck's Monaco/Silverstone/Monza/Singapore calendar is exactly this shape); (b) HWG Report scaling past $6M gross sponsorship sold (134M followers makes this plausible; the <a href="https://www.beehiiv.com/blog/newsletter-sponsorship-cost">CPM math</a> supports it at ~500K engaged subscribers); or (c) FOTG format licensing internationally. Two of three landing → $4M+. None landing but base case holding → ~$2.5M in 2028, $3.5M+ in 2029.</p>
+
+<h3>Assumptions that must hold</h3>
+<ul>
+<li><strong>Pricing rule (the single most important line in this plan):</strong> no owned event is greenlit until committed sponsor revenue ≥ 1.5× budgeted fully-loaded cost, or a client underwrites the difference. Applied to Eve of the Final, that rule converts $6.7K of take-home into $23K+ (one more activation-tier sponsor) — and it was your own tracker's stated intent.</li>
+<li><strong>Deal volume:</strong> 2027 needs ~25–30 closed sponsorships/retainers at ~$120K average. At a 25% close rate that's ~110 qualified conversations — 2–3 per week. That's exactly what the sales system in Section 8 is sized to produce.</li>
+<li><strong>Retainers vs. one-offs:</strong> by end-2027, ≥50% of revenue under annual or multi-event agreements (club retainers, presenting sponsorships spanning event series, newsletter annuals).</li>
+<li><strong>Headcount stays ≤9</strong> with agents absorbing coordination; opex ≤ 25% of revenue by 2028.</li>
+<li><strong>Downside case:</strong> WC halo doesn't convert, HWG misses its gate → 2027 revenue ~$1.6M, EBITDA ~breakeven. Response is pre-planned: exercise the model's own 60-day cost flex, keep MP services (Equinox-style, repriced) as the floor, delay hire #9. The SAFE buffer exists for exactly this.</li>
+</ul>
+</section>
+<section class="s" id="s6">
+<span class="snum">Section 06</span>
+<h2>The agentic AI operating system</h2>
+
+<p><strong>Stack:</strong> Claude (Team plan: Projects + Claude Code + connectors you already have wired — Gmail, Google Drive, Apollo) as the agent runtime; one CRM (Attio or HubSpot) and one ops board (monday.com) as the systems agents read/write; QuickBooks + Ramp/Novo/Rho exports as the financial substrate. Rule for every agent: <em>agents draft and organize; named humans approve anything that leaves the building or moves money.</em> Six agents are specced fully below — they're the ones that buy back founder hours fastest. Twelve more follow in compact form.</p>
+
+<div class="agent"><h4>1. Ledger — financial operations agent</h4>
+<p class="role">Owner: David (approver) · builds toward fractional controller · Difficulty: low · Impact: highest cash ROI in the company</p>
+<dl>
+<dt>Purpose</dt><dd>End the founder-as-AP/AR-clerk era. One source of truth for who owes us, whom we owe, and what each project actually netted.</dd>
+<dt>Inputs</dt><dd>Gmail (invoice/payment threads — the exact ones found in this research), Novo/Ramp/Rho exports, order forms in Drive, the Revenue Schedule sheet.</dd>
+<dt>Outputs</dt><dd>Monday cash memo (balances, AR aged, AP due, 8-week cash forecast); drafted AR chase emails; AP queue for one-click approval; per-project P&amp;L updated as vendor invoices land.</dd>
+<dt>Workflow</dt><dd>Weekly sweep Sunday night → memo in inbox Monday 7am → David approves chases/payments in one 15-min block → agent reconciles to the Revenue Schedule.</dd>
+<dt>Approval gates</dt><dd>Every outbound chase email; every payment >$0. Agent never touches bank credentials — it queues, humans execute in Ramp/Novo.</dd>
+<dt>Failure modes</dt><dd>Missed invoices in unusual formats (train on the Winner's Table vendor set); double-counting across two entities (tag every transaction MP or MMH).</dd>
+<dt>Testing</dt><dd>Backtest against May–July 2026: it should independently reproduce the known picture (CAVA #0283 outstanding, Profound paid 7/16, Ramp return 7/7). Ship when it scores 100% on the backtest.</dd>
+<dt>Rhythm</dt><dd>Weekly memo; daily during event weeks.</dd>
+</dl></div>
+
+<div class="agent"><h4>2. Scout — pipeline &amp; outbound agent</h4>
+<p class="role">Owner: Tyler with David · Difficulty: low-medium · Impact: feeds the 110-conversation quota</p>
+<dl>
+<dt>Purpose</dt><dd>Keep 2–3 qualified new conversations/week flowing without founder research time.</dd>
+<dt>Inputs</dt><dd>ICP definitions (Section 8), Apollo (already connected), news/web monitoring for trigger events (CMO hires, soccer/culture campaign launches, club US-tour announcements), the relationship graph from your inbox.</dd>
+<dt>Outputs</dt><dd>Weekly ranked target list with 1-page account briefs (why-now, warm paths, suggested offer, suggested opener); drafted first-touch emails in your voice; follow-up cadence tracking.</dd>
+<dt>Workflow</dt><dd>Thursday: agent proposes 10 targets → Tyler/David kill or keep in 20 minutes → approved drafts go out Friday/Monday → agent logs everything to CRM.</dd>
+<dt>Approval gates</dt><dd>Every outbound message, no exceptions — your brand is premium and personal. Warm-intro suggestions flagged, never sent.</dd>
+<dt>Failure modes</dt><dd>Generic spray (mitigate: 10/week cap, brief-quality bar); embarrassing misses like pitching a sponsor's direct competitor — agent checks the category-exclusivity register first (the Evertune/Profound near-miss becomes a system rule).</dd>
+<dt>Testing</dt><dd>Two weeks shadow mode; measure reply rate vs. David's hand-written baseline before scaling volume.</dd>
+<dt>Rhythm</dt><dd>Weekly list; daily follow-up queue during sales pushes.</dd>
+</dl></div>
+
+<div class="agent"><h4>3. Studio — proposal &amp; deck factory</h4>
+<p class="role">Owner: David (final voice) + Too Gallus for design polish · Difficulty: low · Impact: 24-hour proposal turnaround as a sales weapon</p>
+<dl>
+<dt>Purpose</dt><dd>You already run a modular deck system (the Universe Overview swapped for Monday.com/Guinness/Eagles/Glance; the FMF deck swapped for Topicals/Modal/Hypebeast/Travis Matthew). Formalize it so any qualified conversation gets a tailored deck + draft order form in 24 hours.</dd>
+<dt>Inputs</dt><dd>Master narrative blocks, case-study library with the <em>audited</em> stat set, rate card and sponsor tiers, the account brief from Scout, your MSA/order-form templates.</dd>
+<dt>Outputs</dt><dd>Client-specific deck copy (slide-by-slide), draft order form with pricing from the rate card, one-page leave-behind, first-pass redline responses on templates.</dd>
+<dt>Approval gates</dt><dd>Pricing is human-only. Legal redlines beyond template deviations go to counsel. Founders do final read of every deck.</dd>
+<dt>Failure modes</dt><dd>Stat drift (solved by the single audited stats file — one source of truth); stale case studies (Recap agent feeds it automatically).</dd>
+<dt>Testing</dt><dd>Regenerate the Profound proposal from scratch; compare to what actually closed. Then run live on the next Paddock/Guinness follow-up.</dd>
+<dt>Rhythm</dt><dd>On demand; SLA 24h from brief to draft.</dd>
+</dl></div>
+
+<div class="agent"><h4>4. Stack — sponsorship inventory &amp; event-economics agent</h4>
+<p class="role">Owner: David · Difficulty: medium · Impact: enforces the 1.5× rule; directly moves margin</p>
+<dl>
+<dt>Purpose</dt><dd>Treat every owned event as sellable inventory with a coverage ratio, not a party with a budget.</dd>
+<dt>Inputs</dt><dd>Event budget trackers (the Eve of the Final tracker is the template), sponsor tier definitions (Presenting ~$60K+ / Activation $25–35K / Supporting $10–15K per your own decks), pipeline state, category-exclusivity register.</dd>
+<dt>Outputs</dt><dd>Per-event inventory sheet (tiers, prices, what's sold, what's open, coverage ratio vs. the 1.5× floor); weekly "gap to greenlight" alert; target sponsor shortlists per open slot (handed to Scout); post-event delivered-vs-promised ledger per sponsor.</dd>
+<dt>Approval gates</dt><dd>Greenlight/kill decisions are founders-only; agent's job is to make the ratio impossible to ignore.</dd>
+<dt>Failure modes</dt><dd>Cost creep after greenlight (agent re-checks ratio on every budget edit); double-selling exclusive categories (register is authoritative).</dd>
+<dt>Testing</dt><dd>Reconstruct Eve of the Final and Winner's Table economics; verify it flags both (one under-sponsored, one needing actuals reconciliation).</dd>
+<dt>Rhythm</dt><dd>Weekly per active event; daily inside 3 weeks of show date.</dd>
+</dl></div>
+
+<div class="agent"><h4>5. Producer — event ops &amp; project management agent</h4>
+<p class="role">Owner: Sydney (with Chris) · Difficulty: medium · Impact: converts the 78-item founder checklist into a system</p>
+<dl>
+<dt>Purpose</dt><dd>Signed order form in → living master checklist out, with owners, dependencies, and daily chasing that isn't a founder.</dd>
+<dt>Inputs</dt><dd>Order form, venue specs, the Winner's Table checklist format (keep it — it's good), vendor database with rates and past performance, run-of-show templates, Gemini meeting notes.</dd>
+<dt>Outputs</dt><dd>Master checklist on monday.com; daily digest per owner ("your 5 items today"); vendor tracker (quote → PO → invoice → paid, feeding Ledger); ROS drafts; day-of call sheets; post-event vendor-invoice-vs-budget reconciliation.</dd>
+<dt>Approval gates</dt><dd>Vendor selection and any commitment >$1K are human; guest-list and talent decisions are founders.</dd>
+<dt>Failure modes</dt><dd>Checklist theater (items marked done that aren't — spot-check protocol); missing the physical-world nuance (agent drafts, Sydney/Chris own reality).</dd>
+<dt>Testing</dt><dd>Feed it Man City OF#3 activation #1 (September, first invoice Sep 1) as the pilot. Success = Chris reviews rather than builds.</dd>
+<dt>Rhythm</dt><dd>Daily digest during active projects; weekly otherwise.</dd>
+</dl></div>
+
+<div class="agent"><h4>6. Recap — post-event proof &amp; case-study engine</h4>
+<p class="role">Owner: Stabler · Difficulty: low · Impact: turns every event into sales ammunition within 72 hours</p>
+<dl>
+<dt>Purpose</dt><dd>The gap between "great night" and "signed case study" is where Mundial has historically leaked value (Blue Table's stats live in two conflicting versions). Close it in 72 hours, every time.</dd>
+<dt>Inputs</dt><dd>Contract deliverables list (e.g., Profound's 50 photos + ICP intros + attendee data), content folder, social listening/attendee posts, guest list, sponsor goals.</dd>
+<dt>Outputs</dt><dd>Sponsor delivery report (owed vs. delivered, with proof); 2-page case study + 3 deck slides into the Studio library; audited stats entry; testimonial request drafts; "who to follow up with" list into Scout; renewal/upsell proposal seed.</dd>
+<dt>Approval gates</dt><dd>All external sends; any stat entering the audited file needs a source link.</dd>
+<dt>Failure modes</dt><dd>Inflated numbers entering sponsor decks — the audited-stats discipline exists precisely to prevent this.</dd>
+<dt>Testing</dt><dd>Run retroactively on Winner's Table + Eve of the Final this week (they're the two most valuable case studies the company has ever generated, and they're aging).</dd>
+<dt>Rhythm</dt><dd>72-hour SLA post-event; monthly library refresh.</dd>
+</dl></div>
+
+<h3>The twelve supporting agents</h3>
+<div class="twrap"><table>
+<tr><th>Agent</th><th>Purpose → key output</th><th>Approval gate</th><th>Difficulty</th></tr>
+<tr><td><strong>Chief of Staff</strong> (founder leverage)</td><td>Daily 7am brief: calendar with meeting prep links, top-3 priorities, decisions waiting, agent exceptions. Evening: drafted follow-ups from Gemini notes.</td><td>All outbound</td><td>Low — build first</td></tr>
+<tr><td><strong>Meeting Prep &amp; Follow-up</strong></td><td>Pre-brief per external meeting (attendees, history, open items, goal); post-meeting recap + tasks to monday.com within 2h.</td><td>Recap sends</td><td>Low</td></tr>
+<tr><td><strong>CRM Hygienist</strong></td><td>Every email/meeting logged; stages current; no contact untouched >30 days without a flag.</td><td>None (internal)</td><td>Low</td></tr>
+<tr><td><strong>Research Desk</strong></td><td>On-demand market/sponsor research memos; weekly category radar (who's spending on soccer/culture — e.g., mining the WC sponsor lists for 2027 budget-holders).</td><td>None (internal)</td><td>Low</td></tr>
+<tr><td><strong>Client Strategist</strong></td><td>Quarterly per-client value memo: delivered vs. contract, ROI story, upsell path (e.g., Equinox cart → club-launch retainer; CAVA one-off → FOTG annual presenting).</td><td>Founder review</td><td>Medium</td></tr>
+<tr><td><strong>Counsel Prep</strong> (contract support)</td><td>First-pass GC-style review of inbound paper vs. your MSA standards (you already did this once for CAVA — make it standing); redline suggestions; obligation extraction into the delivery ledger.</td><td>Real lawyer for signature-bound docs</td><td>Low</td></tr>
+<tr><td><strong>Content Producer</strong></td><td>Cutdown briefs, YouTube/FOTG episode descriptions, social captions, content calendars for FOTG/FMF channels; editor handoff packages.</td><td>Founder taste check</td><td>Medium</td></tr>
+<tr><td><strong>Newsroom</strong> (HWG Report ops)</td><td>Drafts the Mon/Wed/Fri newsletter from the daily content sheet in Fabrizio's approved voice; sponsorship slot tracking; performance dashboard. This agent is the margin engine of the media arm — ~90 min/week of Fabrizio's time is the whole promise.</td><td>Fabrizio approves every send (contractual); Mundial approves sponsor copy</td><td>Medium — build against Sep 1 gate</td></tr>
+<tr><td><strong>Rolodex</strong> (relationship intelligence)</td><td>Living network graph from inbox/guest lists: who knows whom, warmth, last touch; intro-path suggestions for any target (your Max→HERO→Rockefeller chain, systematized).</td><td>Intro drafts founder-only</td><td>Medium</td></tr>
+<tr><td><strong>Librarian</strong> (knowledge mgmt)</td><td>Enforces Section 11 taxonomy: files misfiled docs, applies naming, maintains the contract index and audited-stats file, flags permission anomalies.</td><td>Deletions never automated</td><td>Low</td></tr>
+<tr><td><strong>Bench</strong> (recruiting/contractors)</td><td>Contractor database (the Haynes Lynch / Too Gallus / photographer bench), drafts scoped agreements from your consulting-lite template, onboarding checklists, rate benchmarking.</td><td>Hiring decisions human</td><td>Low</td></tr>
+<tr><td><strong>Boardroom</strong> (memo compiler)</td><td>Monthly investor/advisor memo assembled from Ledger + CRM + delivery data: numbers, wins, misses, asks. Protects the SAFE relationship and disciplines the operating cadence.</td><td>Founders edit + send</td><td>Low</td></tr>
+</table></div>
+
+<div class="callout">
+<p><strong>Build order (matters):</strong> Week 1: Ledger + Chief of Staff (instant founder-hour recovery). Week 2–3: Recap (case studies are perishable) + Newsroom (Sep 1 gate). Week 4–6: Scout + Studio (sales machine). Week 7–10: Producer + Stack (against the September Man City activation). Everything else layers in behind. One agent added at a time, each with a two-week shadow period and a named human owner — an agent without an owner is a liability, not leverage.</p>
+</div>
+</section>
+
+<section class="s" id="s7">
+<span class="snum">Section 07</span>
+<h2>Offer &amp; product strategy</h2>
+
+<p>Five offers. Everything Mundial sells should be one of these; anything that isn't gets declined or reshaped. Prices reflect what the market has already paid you plus the repricing this plan requires.</p>
+
+<div class="twrap"><table>
+<tr><th>Offer</th><th>Buyer &amp; pain</th><th>Price</th><th>Margin</th><th>AI leverage</th><th>Ladder to $3–5M</th></tr>
+<tr><td><strong>1. Platform Sponsorship</strong><br><span class="meta">Tiered slots on owned events (FMF, FOTG live, Winner's Table, Paddock)</span></td><td>CMO/brand partnerships lead who needs cultural credibility in a curated room, not media inventory (Profound, CAVA, Guinness, Hypebeast targets)</td><td>Supporting $10–15K · Activation $25–35K · Presenting $60–100K · Multi-event season $150–400K</td><td>60%+ under the 1.5× rule</td><td>Stack + Scout + Studio sell it; Recap proves it</td><td>The volume engine: 12–14 events × $220K avg = $3M by 2028</td></tr>
+<tr><td><strong>2. Club Platform Retainer</strong><br><span class="meta">Blue-Table-in-a-box: build + operate an owned series for a rights holder</span></td><td>Club/team partnerships &amp; growth execs needing US audience development they can also re-sell to their sponsors (Man City proven; Eagles, Cadillac F1, EPL/Serie A clubs next)</td><td>$20–30K/mo annual retainer + per-event production; sponsorship upside shared</td><td>55–65% (retainer covers senior time; production at cost+)</td><td>Producer runs delivery; Client Strategist drives renewal</td><td>5 properties × $300K = $1.5M recurring by 2028</td></tr>
+<tr><td><strong>3. Cultural Campaign</strong><br><span class="meta">Productized brand activation (Café Equinox playbook)</span></td><td>Brand/local marketing leads needing a repeatable, ROI-visible street-level program</td><td>$100–150K per campaign (multi-city), $35K+ single-market floor. <strong>No more $17.5K carts without a campaign wrapper.</strong></td><td>50% floor priced-in</td><td>Producer + Studio make delivery near-templated</td><td>8 × $125K = $1.0M by 2028</td></tr>
+<tr><td><strong>4. Media Partnership</strong><br><span class="meta">Sponsorship sales for owned/represented media: HWG Report, In The Kitchen With, talent roster</span></td><td>Brands wanting Fabrizio's/FOTG's audiences with brand-safe, turnkey execution</td><td>~28–30% commission on gross sponsorship sold; newsletter annuals $50–250K per sponsor</td><td>~85% on commission</td><td>Newsroom produces; Scout/Studio sell; Recap reports</td><td>$4.5M gross sold × 28% = $1.3M by 2028 — the margin flywheel</td></tr>
+<tr><td><strong>5. Format License</strong><br><span class="meta">FOTG/FMF playbook + brand licensed to operators abroad or white-labeled</span></td><td>International promoters, hospitality groups, club media arms</td><td>$50–150K/yr + revenue share per territory</td><td>85–90%</td><td>Librarian keeps the playbook licensable; Counsel Prep drafts</td><td>$400K by 2028; the 2029 growth story</td></tr>
+</table></div>
+
+<p><strong>Proof needed, by offer:</strong> (1) audited WC-week case studies — being built this week by Recap; (2) a Man City ROI one-pager with CFG's blessing — worth a founder trip; (3) the Equinox national-rollout story told as a campaign product, with their "highest ROI initiative" quote in writing; (4) HWG Report launch metrics + first sponsor; (5) one successful license won't exist until 2027 — sell it off the strength of the playbook documents themselves.</p>
+</section>
+
+<section class="s" id="s8">
+<span class="snum">Section 08</span>
+<h2>Sales &amp; pipeline system</h2>
+
+<h3>ICPs, in priority order</h3>
+<ol>
+<li><strong>Challenger consumer brands in cultural push mode</strong> (CAVA, Topicals, Travis Matthew profile): $500M+ revenue or hot growth-stage, CMO with cultural ambition, soccer/sport-curious, NYC/LA/Miami decision-makers. Buys Offers 1 &amp; 3.</li>
+<li><strong>Rights holders needing US cultural distribution</strong> (Man City proven; Eagles, Cadillac F1 in motion; EPL/Serie A/Liga MX clubs, NWSL): partnerships/growth execs. Buys Offer 2.</li>
+<li><strong>B2B tech buying curated rooms</strong> (Profound, Monday.com, Glance profile): CMO/ABM leaders who value 50 right people over 5M impressions. Buys Offer 1 (and pays fastest — Profound cash-to-cash was 27 days).</li>
+<li><strong>Beverage/hospitality majors</strong> (Guinness in motion): sponsorship teams with annual cultural budgets. Buys Offers 1 &amp; 4 at presenting tier.</li>
+</ol>
+
+<h3>The machine</h3>
+<ul>
+<li><strong>Volume math:</strong> $3.5M in 2027 ≈ 27 closed deals at ~$130K avg ≈ 110 qualified conversations at 25% close ≈ <strong>10 new targets briefed weekly, 2–3 conversations started</strong>. Scout sustains this indefinitely; the constraint becomes founder meeting capacity — which is why founders must exit delivery.</li>
+<li><strong>Warm-first sequencing:</strong> Rolodex maps intro paths before any cold touch. Your July guest lists (FMF + Winner's Table attendees) are the hottest lead list the company has ever possessed — Recap extracts it, Scout works it, and the contractual double-opt-in rules from the Profound order form are respected as system constraints.</li>
+<li><strong>Post-WC narrative (the 90-day play):</strong> one campaign, three proof points (Winner's Table, Eve of the Final, Blue Table), one ask — <em>"lock your 2027 cultural platform now."</em> Every 2026 sponsor and near-miss (Topicals, Modal, Hypebeast, Travis Matthew declined-or-stalled list) gets a personalized recap + 2027 offer by August 15.</li>
+<li><strong>CRM minimum fields:</strong> account, contact, ICP tier, source/warm path, offer fit, stage, next step + date, sponsor category (for exclusivity checks), deal value, probability. Nothing else — hygiene beats sophistication.</li>
+<li><strong>Referral loop:</strong> every delivered event triggers (a) sponsor renewal seed from Recap, (b) two intro requests from happy counterparties — venue partners (HERO, Emcee, Drexelbrook) and talent reps are referral channels, not just vendors.</li>
+<li><strong>Forecast discipline:</strong> weekly weighted pipeline vs. the 2027 target line in the Monday huddle; Boardroom memo reports coverage ratio (pipeline should hold ≥3× next-quarter target).</li>
+</ul>
+</section>
+
+<section class="s" id="s9">
+<span class="snum">Section 09</span>
+<h2>Financial operations system</h2>
+
+<p><strong>What the numbers say (from your own documents):</strong></p>
+<ul>
+<li><strong>Most profitable work:</strong> B2B sponsorship of owned events when stacked (Profound-type deals cost you marginal dollars once an event is funded) and CFG retainer-like order forms (defined scope, no pass-through talent). <strong>Least profitable:</strong> single-sponsor owned events (Eve of the Final: 20% net on gross, $6.7K absolute) and per-day cart work ($1–4K fees carrying real coordination hours).</li>
+<li><strong>Pricing gaps:</strong> the CAVA structure gave away FOTG format access inside a delivery budget — IP licensing should be a separate priced line on every order form (your own contracts already frame FOTG/FMF as licensable "Mundial Brands"; charge for them). Man City travel-outside-fee is good practice; replicate everywhere.</li>
+<li><strong>AR reality:</strong> CAVA (net-5!) unpaid 11 days on #0283; Profound 10 days late; meanwhile vendors get paid same-week and payroll never waits. You are the bank. Fix: 50% on signature for all event work (already CAVA-precedented via the $125K early disbursement), card-on-file for balances, agent-driven chasing at day 1/5/10 with founder escalation at day 14.</li>
+<li><strong>Expense concentration:</strong> people (~$54K/mo across both entities ≈ $650K/yr) then event pass-throughs. The two-entity split (MP: Novo/Ramp; MMH: Rho/Rippling) needs a monthly intercompany true-up or the SAFE diligence will hurt.</li>
+</ul>
+
+<h3>Controls to install (Ledger enforces)</h3>
+<ol>
+<li>Per-project P&amp;L opened at contract signature, closed within 21 days of delivery — fills the empty "Profit" column in the Revenue Schedule. First assignment: <strong>reconcile Winner's Table actuals</strong> (HERO/Matte $48.7K, Drexelbrook, $10.5K rentals, catering, security, embroidery, chefs, talent) against the $250K to produce the company's first true event margin number.</li>
+<li>The 1.5× greenlight rule (Section 5) — checked at greenlight and on every budget revision.</li>
+<li>Payment terms policy: 50% at signature, balance net-15, late fee clause exercised; no work starts before deposit clears (you already told CAVA this — make it policy, not negotiation).</li>
+<li>Spending authority: Sydney gets Ramp access with limits this week (she asked; the current workaround costs founder hours and creates single-point-of-failure risk). Founders' personal cards exit the vendor-payment loop by August 31.</li>
+<li>Monthly close by day 10, agent-drafted: cash, AR/AP aging, project P&amp;Ls, entity split, runway vs. the 50%-achievement tripwire from your own model.</li>
+</ol>
+
+<h3>Monthly dashboard (one page, agent-produced)</h3>
+<p>Cash (both entities) · 8-week forecast · AR aged with chase status · booked revenue vs. plan · weighted pipeline coverage · per-project margins closed that month · recurring-revenue % · founder-hours-in-delivery (yes, track it — it's the scaling KPI).</p>
+</section>
+
+<section class="s" id="s10">
+<span class="snum">Section 10</span>
+<h2>Team structure &amp; operating rhythm</h2>
+
+<h3>The 9-seat company</h3>
+<div class="twrap"><table>
+<tr><th>Seat</th><th>Person</th><th>Owns</th><th>AI relationship</th></tr>
+<tr><td>Co-CEO, Commercial</td><td>David</td><td>Anchor sales, sponsor relationships, Fabrizio/club relationships, pricing</td><td>Chief of Staff, Scout, Studio, Stack, Ledger approvals</td></tr>
+<tr><td>Co-CEO, Experience</td><td>Chris</td><td>Creative direction, production quality, venue/vendor leverage, event economics</td><td>Producer, Stack (cost side)</td></tr>
+<tr><td>Ops &amp; Production Manager</td><td>Sydney</td><td>Delivery execution, vendor management, systems (Ramp/monday.com), agent day-to-day supervision</td><td>Producer, Librarian, Bench</td></tr>
+<tr><td>Sponsorship Sales</td><td>Tyler</td><td>Pipeline, outbound, sponsor packages, FMF/event sales</td><td>Scout, Studio, CRM Hygienist</td></tr>
+<tr><td>Partnerships &amp; Media Lead (MM)</td><td>Stabler</td><td>Club/rights-holder deals, FOTG series, case-study machine</td><td>Recap, Client Strategist, Research Desk</td></tr>
+<tr><td>Media Ops (MM)</td><td>Tommy</td><td>HWG Report operations, Fabrizio commerce workstreams</td><td>Newsroom, Content Producer</td></tr>
+<tr><td>Project Contractor</td><td>Ashley</td><td>Event support, logistics, on-site</td><td>Producer digests</td></tr>
+<tr><td>Fractional Controller <span class="pill b">new</span></td><td>hire ~Oct '26, ~$2–3K/mo</td><td>Books, close, entity true-up, tax (OpenPath continuity)</td><td>Supervises Ledger</td></tr>
+<tr><td>Senior Sponsorship Seller <span class="pill b">2027</span></td><td>commission-heavy, when pipeline > capacity</td><td>Presenting-tier and multi-year deals</td><td>Full Scout/Studio stack</td></tr>
+</table></div>
+
+<p><strong>Stable bench (not headcount):</strong> Too Gallus (design), WSH (legal), Haynes Lynch–type culinary producers, photographer/videographer pool, venue staff. <strong>Founders never delegate:</strong> pricing, anchor relationships, talent trust, creative taste, hiring. <strong>Founders must delegate by Sep 1:</strong> AP/AR execution, vendor chasing, checklist management, first drafts of everything, CRM entry.</p>
+
+<h3>Operating rhythm</h3>
+<div class="twrap"><table>
+<tr><th>Cadence</th><th>Ritual</th></tr>
+<tr><td><strong>Daily</strong></td><td>7am Chief-of-Staff brief to each founder · Producer digests to delivery owners · founders keep one 3-hour deep-work block (David: sales; Chris: product) — agents are instructed not to interrupt it.</td></tr>
+<tr><td><strong>Monday, 45 min</strong></td><td>The one standing meeting: Ledger cash memo (10) · pipeline vs. quota with Scout's list (15) · delivery status from Producer (10) · decisions queue (10). Agents pre-write everything; humans decide.</td></tr>
+<tr><td><strong>Friday, 30 min</strong></td><td>Client delivery + content review · <strong>agent review</strong>: what did agents get wrong this week, which prompts/playbooks get patched. The agent-review habit is what makes the system compound instead of rot.</td></tr>
+<tr><td><strong>Monthly</strong></td><td>Close by day 10 · Boardroom memo to advisors/SAFE holders · client strategist upsell reviews · audited-stats refresh.</td></tr>
+<tr><td><strong>Quarterly</strong></td><td>Half-day reset: kill list (what underperformed), pricing review, roadmap re-commit, one strategic bet re-examined against the $3–5M bridge.</td></tr>
+</table></div>
+</section>
+
+<section class="s" id="s11">
+<span class="snum">Section 11</span>
+<h2>Knowledge management system</h2>
+
+<p>Agents are only as good as retrieval. One shared drive, seven top-level folders, boring names, ruthless consistency — Librarian enforces:</p>
+
+<ul>
+<li><strong>00_Company</strong> — entity docs, brand assets, the <em>audited-stats file</em> (single source of truth for every number in every deck), templates (MSA, order form, consulting-lite, influencer, talent). Read-only to most; agents read.</li>
+<li><strong>01_Clients/&lt;Client&gt;/</strong> — Contracts (signed PDFs only) · Proposals · Invoices · Delivery · Recaps. One folder per client, same five subfolders, no exceptions.</li>
+<li><strong>02_Platforms/&lt;FMF | FOTG | BlueTable | Paddock | HWG | WinnersTable&gt;/</strong> — Playbook · Decks · Brand · Metrics · Events/&lt;date-event&gt;. The playbooks here are literally licensable product (Offer 5); treat them as such.</li>
+<li><strong>03_Finance</strong> — restricted: founders + controller + Ledger. Revenue schedule, project P&amp;Ls, bank exports, entity true-ups.</li>
+<li><strong>04_Talent</strong> — agreements, usage rights, approval terms (the Sullivan AI-training consent clause lives here and agents must respect it: <em>no talent likeness into any generative workflow without written consent on file</em>).</li>
+<li><strong>05_Vendors</strong> — rate cards, W9s, performance notes, the bench database.</li>
+<li><strong>06_Knowledge</strong> — case studies, research memos, prompt library (every agent's system prompt versioned here), meeting notes archive.</li>
+</ul>
+
+<p><strong>Naming:</strong> <code>YYYY.MM.DD - Client/Platform - DocType - vX</code> (you already mostly do this — make it law). <strong>Contract index:</strong> one sheet listing every executed agreement, parties, entity, dates, value, renewal/termination triggers — Counsel Prep maintains it; it's also the exclusivity register Stack checks. <strong>Ingestion:</strong> Librarian sweeps weekly; anything unfiled >7 days gets flagged in the Friday review. <strong>Permissions:</strong> finance and talent folders locked; everything else team-visible — small teams die from hidden information, not leaked information.</p>
+</section>
+
+<section class="s" id="s12">
+<span class="snum">Section 12</span>
+<h2>Implementation roadmap — 7/30/60/90 days</h2>
+
+<div class="twrap"><table>
+<tr><th style="width:12%">Phase</th><th>Build &amp; do</th><th>Success looks like</th></tr>
+<tr><td><strong>Days 1–7</strong><br><span class="meta">Jul 21–27</span></td><td>Collect CAVA #0283 (escalate past polite) · pay down event AP and get founders' cards out of the loop · Sydney gets Ramp access · stand up <strong>Ledger + Chief of Staff</strong> · Recap runs retroactively on Winner's Table + Eve of the Final · deliver Profound's contractual photos/intros · lock the audited-stats file · decision: SAFE close plan</td><td>Cash position known daily; two case studies drafted; Profound obligations cleared; zero founder hours on AP</td></tr>
+<tr><td><strong>Days 8–30</strong><br><span class="meta">to Aug 20</span></td><td><strong>Newsroom</strong> live → HWG Report launch sprint against the Sep 1 €25K gate (founding-sponsor offer to the warmest 10 brands off WC heat) · <strong>Scout + Studio</strong> live → post-WC "lock 2027" campaign to every 2026 sponsor, prospect, and guest-list ICP by Aug 15 · Winner's Table true P&amp;L done · CRM stood up and backfilled · payment-terms policy in every new order form</td><td>HWG founding sponsor signed or in paper; 25+ 2027 conversations opened; real event margin number known</td></tr>
+<tr><td><strong>Days 31–60</strong><br><span class="meta">to Sep 19</span></td><td><strong>Producer + Stack</strong> live, piloted on Man City activation #1 (Sep; invoice Sep 1, net-15) · fractional controller hired · monthly close #1 lands by Sep 10 · Guinness / Monday.com / Eagles / Cadillac follow-ups with case-study decks · quarterly reset #1: kill list ratified (no more sub-$25K one-offs)</td><td>Sep close on time; Man City delivered at ≥45% margin with Chris reviewing not building; 2 club-retainer conversations advanced</td></tr>
+<tr><td><strong>Days 61–90</strong><br><span class="meta">to Oct 19</span></td><td>Remaining agents (Rolodex, Client Strategist, Counsel Prep, Boardroom) · first Boardroom memo to SAFE holders · 2027 event calendar locked (8 owned events with sponsor inventory sheets) · Paddock Series 2027 decision with Cadillac (Monaco/Silverstone/Monza/Singapore calendar) · holiday-quarter campaign push (Equinox winter, brand Q4 budgets)</td><td>≥$700K of 2027 revenue under contract or LOI; pipeline coverage ≥3×; founder delivery hours down 50% from July</td></tr>
+</table></div>
+
+<p><strong>Not yet automated, deliberately:</strong> pricing, talent comms, contract signature flows, anything touching Fabrizio's voice without his approval loop, crisis handling. Revisit each at the quarterly reset.</p>
+</section>
+
+<section class="s" id="s13">
+<span class="snum">Section 13</span>
+<h2>6- and 12-month roadmap</h2>
+
+<h3>By January 2027 (6 months)</h3>
+<ul>
+<li>2026 closed at ~$1.0–1.1M revenue with the first honest margin ledger; 2027 opens with ≥$1.2M under contract.</li>
+<li>HWG Report: renewed past the gate, 150K+ subscribers <span class="meta">(assumption: 0.1–0.2% social conversion)</span>, 2+ annual sponsors, first $250K+ gross sold.</li>
+<li>3 club/rights-holder retainers signed or in final paper (CFG expanded + 2 of: Eagles, Cadillac, EPL/Serie A club).</li>
+<li>FMF winter edition + FOTG studio episodes shot (the model's legend-tier episodes) — each run through Stack with ≥1.5× coverage.</li>
+<li>All 18 agents operating; controller producing 10-day closes; SAFE closed and reported to monthly.</li>
+</ul>
+
+<h3>By July 2027 (12 months)</h3>
+<ul>
+<li>H1 2027 revenue ≥$1.6M (on pace for $3.5M), blended GM ≥45% and rising; EBITDA positive each quarter.</li>
+<li>Owned-event calendar operating as a season (Q1 FMF, spring FOTG tour, summer Paddock at Monaco/Silverstone, fall club series) with presenting sponsors sold across multiple events.</li>
+<li>Media arm at $1M+ gross sponsorship run-rate; In The Kitchen With distributing with a named presenting sponsor.</li>
+<li>First format-license conversation in paper (FOTG international).</li>
+<li>Hire #9 (senior seller) made or consciously deferred; founder time ≥55% on revenue relationships.</li>
+<li>Women's World Cup 2027 (Brazil) and LA 2028 programming sold as the next urgency arc — the WC26 playbook, re-run.</li>
+</ul>
+</section>
+
+<section class="s" id="s14">
+<span class="snum">Section 14</span>
+<h2>Risks &amp; mitigations</h2>
+
+<div class="twrap"><table>
+<tr><th>Risk</th><th>Evidence</th><th>Mitigation</th></tr>
+<tr><td><span class="pill r">Cash</span> Working-capital squeeze</td><td>Returned Ramp payment Jul 7; founders' cards funding vendors; model shows negative combined cash most of 24 months</td><td>50%-upfront policy; Ledger's 8-week forecast; close the SAFE; $150K minimum cash floor rule per entity</td></tr>
+<tr><td><span class="pill r">Concentration</span> One client = majority of revenue each quarter</td><td>Equinox 62% (Q1), CAVA (Q2–3)</td><td>No client >20% of forward 12-month booked by mid-2027; retainer diversification is the plan's core motion</td></tr>
+<tr><td><span class="pill r">Halo decay</span> WC proof goes stale</td><td>Category history: host-market sponsor budgets reset within 1–2 quarters</td><td>The 90-day conversion campaign (Section 8); 2027 Women's WC / LA28 as the next arc</td></tr>
+<tr><td><span class="pill b">Founder key-man</span></td><td>78-item checklist; David in every money and legal loop</td><td>Agent absorption + Sydney/controller empowerment; measured weekly via founder-delivery-hours KPI</td></tr>
+<tr><td><span class="pill b">Media bet burn</span> MM spends ahead of revenue</td><td>FY27 model: MM carries $1.337M of plan and most of the burn; 50% achievement = 4.1-month runway</td><td>Your model's own 60-day cost flex, pre-committed to trigger at 2 consecutive months <70% of plan; HWG gate honored honestly on Sep 1</td></tr>
+<tr><td><span class="pill b">Talent dependency</span> Fabrizio/key talent leverage</td><td>HWG economics run through one person's goodwill; non-exclusive rep rights</td><td>Deliver visibly (his approval loop, fast payments); diversify media to FOTG/roster; never let one talent exceed ~30% of media GP</td></tr>
+<tr><td><span class="pill g">AI quality</span> Agent errors reaching clients</td><td>Evertune competitor-outreach near-miss; conflicting deck stats</td><td>Human approval on all outbound; audited-stats file; Friday agent review; category-exclusivity register as hard constraint</td></tr>
+<tr><td><span class="pill g">Data/entity hygiene</span></td><td>Two entities, three banks, no project P&amp;L, empty Profit column</td><td>Section 9 controls; fractional controller; monthly intercompany true-up</td></tr>
+<tr><td><span class="pill g">Brand risk</span> Premium positioning diluted by small/off-brand work</td><td>$1–4K cart days sold alongside $250K flagships</td><td>The kill list; minimum engagement floors; founders hold a veto on anything that wouldn't belong in the Universe deck</td></tr>
+</table></div>
+</section>
+
+<section class="s" id="s15">
+<span class="snum">Section 15</span>
+<h2>Final recommendation &amp; immediate next actions</h2>
+
+<p><strong>What Mundial Partners should become:</strong> the definitive sport-×-culture platform company — a 9-person, AI-operated house that owns the rooms, formats, and audiences where football meets food, fashion, and money in America, and charges accordingly. Not an agency that does events; a rights holder that occasionally does services.</p>
+
+<p><strong>Kill:</strong> sub-$25K one-offs, unwrapped cart days, unpriced IP access, founder AP/AR, bespoke decks, and the habit of greenlighting events on hope — the 1.5× rule replaces hope. <strong>Systematize:</strong> everything in Sections 6–11, in the build order given. <strong>Build immediately:</strong> Ledger, Chief of Staff, Recap, Newsroom — this week and next, in that order.</p>
+
+<h3>This week (July 21–27)</h3>
+<ol>
+<li><strong>Collect CAVA #0283.</strong> Your follow-up went this morning; if no payment date by Wednesday, escalate to the finance contact with the net-5 term in writing. This is the company's largest receivable.</li>
+<li><strong>Reconcile the Winner's Table P&amp;L.</strong> Every vendor invoice is sitting in the inbox. Produce the true margin number — it reprices every future flagship.</li>
+<li><strong>Clear Profound's contractual deliverables</strong> (50 photos, ICP intros, attendee data). It's owed, it's renewal insurance, and it's the warmest B2B case study you have.</li>
+<li><strong>Ship both WC case studies</strong> while the photos are everywhere (CAVA's own Instagram is already posting them). These two documents fund the next two quarters of sales.</li>
+<li><strong>Launch the HWG founding-sponsor sprint.</strong> €25K by September 1 or the flagship media bet stalls at the gate. Six weeks. Ten warm brands. Go.</li>
+<li><strong>Give Sydney Ramp access and stand up Ledger.</strong> Founder hours are the scarcest asset in this plan; this is the cheapest place to buy them back.</li>
+<li><strong>Book the Man City September kickoff</strong> with a 45% margin target on activation #1 — the first event delivered under the new operating system.</li>
+</ol>
+
+<div class="callout gold">
+<p><strong>The one-sentence version:</strong> you just proved, during the biggest sports event ever held in this country, that Mundial can build rooms the culture wants to be in — now stop selling those rooms at cost, put agents on everything that isn't a relationship, and spend the next 90 days converting July's proof into 2027 contracts.</p>
+</div>
+
+<p class="foot">Prepared July 21, 2026 · Sources: Mundial Partners Google Drive (contracts, order forms, budget trackers, revenue schedule, financial model, decks, checklists), Gmail (May–Jul 2026 AR/AP threads), and public market research: <a href="https://www.forbes.com/sites/pamdanziger/2026/06/05/why-brands-are-investing-billions-in-the-2026-fifa-world-cup/">Forbes on WC26 brand spend</a> · <a href="https://www.goal.com/en/lists/industry-report-reveals-usd4-5-billion-sports-sponsorship-economy-for-2026-world-cup-host-cities-in-the-u-s-and-canada/blt412a2f99ee2cf077">Goal/host-city sponsorship economy</a> · <a href="https://www.sportspro.com/analysis/sponsorship-marketing/fifa-world-cup-2026-business-revenue-ticketing-broadcast-sponsorship/">SportsPro WC26 business breakdown</a> · <a href="https://www.tvtechnology.com/business/ampere-us-to-power-record-fifa-mens-world-cup-broadcast-commercial-revenues-beyond-usd6b">Ampere Analysis</a> · <a href="https://newsletrix.com/blog/newsletter-sponsorship-rates-by-niche">Newsletrix</a> &amp; <a href="https://sponsorgap.com/blog/newsletter-sponsorship-rates-2026">SponsorGap</a> newsletter CPM benchmarks. Facts vs. assumptions separated throughout; figures marked "target" or "assumption" are modeling choices, not observations.</p>
+</section>
+
+</div>
